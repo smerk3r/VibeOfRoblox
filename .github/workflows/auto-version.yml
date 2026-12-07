@@ -1,0 +1,46 @@
+name: Auto Version
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version part to increase
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+permissions:
+  contents: write
+jobs:
+  bump-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Update package version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const parts = p.version.split('.').map(Number);
+          const index = { major: 0, minor: 1, patch: 2 }[process.env.BUMP];
+          parts[index]++;
+          for (let i = index + 1; i < 3; i++) parts[i] = 0;
+          p.version = parts.join('.');
+          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
+          console.log('New version:', p.version);
+          NODE
+      - name: Commit version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json
+          git commit -m "chore: bump app version"
+          git push
