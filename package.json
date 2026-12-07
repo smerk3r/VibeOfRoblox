@@ -1,0 +1,32 @@
+{
+  "name": "vibeofroblox",
+  "version": "1.0.0",
+  "description": "A Lunar-inspired desktop launcher for Roblox",
+  "main": "src/main.js",
+  "author": "VibeOfRoblox",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.vibeofroblox.launcher",
+    "productName": "VibeOfRoblox",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": "nsis",
+      "artifactName": "VibeOfRoblox-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
