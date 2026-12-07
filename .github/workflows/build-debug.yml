@@ -1,0 +1,22 @@
+name: Build Debug
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  debug-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - name: Build unpacked app
+        run: npx electron-builder --win --dir
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VibeOfRoblox-Debug-Windows
+          path: dist/win-unpacked/
+          retention-days: 7
