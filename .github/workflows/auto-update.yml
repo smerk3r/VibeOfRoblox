@@ -1,0 +1,29 @@
+name: Dependency Update
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Update dependency ranges
+        run: |
+          npx npm-check-updates -u
+          npm install
+      - name: Create dependency update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/dependency-updates
+          delete-branch: true
+          commit-message: "chore: update dependencies"
+          title: "chore: update dependencies"
+          body: "Automated dependency update. Review the changes and run the Actions checks before merging."
