@@ -16,17 +16,26 @@
   "build": {
     "appId": "com.vibeofroblox.launcher",
     "productName": "VibeOfRoblox",
-    "directories": { "output": "dist" },
-    "files": ["src/**/*", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
     "win": {
       "target": "nsis",
-      "artifactName": "VibeOfRoblox-Setup.exe"
+      "artifactName": "VibeOfRoblox-Setup.exe",
+      "icon": "assets/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "shortcutName": "VibeOfRoblox",
+      "uninstallDisplayName": "VibeOfRoblox",
+      "uninstallerName": "VibeOfRoblox-Uninstall.exe"
     }
   }
 }
