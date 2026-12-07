@@ -19,6 +19,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm install
+      - name: Generate Windows app icon
+        run: npm run build:icon
       - name: Build installer
         run: npm run dist
       - name: Upload installer
