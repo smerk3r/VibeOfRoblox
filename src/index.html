@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https: data:">
+  <title>VibeOfRoblox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">V</div><div><b>VIBE</b><span>OF ROBLOX</span></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+      <button class="nav" data-page="library"><span>▦</span> Library</button>
+      <button class="nav" data-page="profile"><span>◉</span> Profile</button>
+      <div class="side-label lower">PREFERENCES</div>
+      <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Launcher ready</span><small>V 1.0.0</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">VIBE <span>/</span> <b id="page-name">HOME</b></div><div class="top-actions"><span class="status"><i></i> SYSTEM READY</span><button class="avatar" id="profile-shortcut">V</button></div></header>
+      <section class="page active-page" id="page-home">
+        <div class="welcome"><div class="eyebrow"><span class="pulse"></span> YOUR ROBLOX, YOUR VIBE</div><h1>Ready to <em>play?</em></h1><p>Your games. Your setup. One place.</p><div class="hero-actions"><button class="primary" id="discover">EXPLORE ROBLOX <span>↗</span></button><button class="secondary" id="signin">SIGN IN TO ROBLOX</button></div><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-grid"></div><div class="hero-tag">VIBE CLIENT <b>01</b></div></div>
+        <div class="section-head"><div><div class="eyebrow">JUMP BACK IN</div><h2>Featured experiences</h2></div><button class="text-btn" data-goto="library">VIEW LIBRARY ↗</button></div>
+        <div class="game-grid">
+          <article class="game-card"><div class="game-art art-one"><span>01</span><b>ADVENTURE<br>AWAITS</b></div><div class="game-info"><div><b>Discover Roblox</b><small>Explore millions of experiences</small></div><button class="play-btn" data-url="https://www.roblox.com/discover">▶</button></div></article>
+          <article class="game-card"><div class="game-art art-two"><span>02</span><b>FIND YOUR<br>NEXT GAME</b></div><div class="game-info"><div><b>Popular experiences</b><small>See what's trending</small></div><button class="play-btn" data-url="https://www.roblox.com/charts">▶</button></div></article>
+          <article class="game-card"><div class="game-art art-three"><span>03</span><b>YOUR<br>UNIVERSE</b></div><div class="game-info"><div><b>Create on Roblox</b><small>Build something amazing</small></div><button class="play-btn" data-url="https://create.roblox.com/">▶</button></div></article>
+        </div>
+        <div class="bottom-stats"><div><small>PLATFORM</small><b id="platform">Windows</b></div><div><small>MEMORY FREE</small><b id="memory">—</b></div><div><small>CPU</small><b id="cpu">Detecting…</b></div><div><small>FPS / PING</small><b class="muted">Available in-game</b></div></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-title"><div class="eyebrow">YOUR COLLECTION</div><h1>Game <em>library</em></h1><p>Add an experience using its Roblox Place ID.</p></div>
+        <div class="add-game panel"><input id="place-id" inputmode="numeric" placeholder="Enter Roblox Place ID"><button class="primary" id="add-game">ADD EXPERIENCE +</button></div>
+        <div id="library-list" class="library-list"><div class="empty-state">Your library is waiting.<br><small>Add a Roblox Place ID to create your first shortcut.</small></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-title"><div class="eyebrow">PLAYER SPACE</div><h1>Your <em>profile</em></h1><p>Connect through Roblox's official website.</p></div>
+        <div class="profile-panel panel"><div class="profile-avatar">V</div><div><h2>Guest player</h2><p>Not connected in this launcher</p><button class="secondary" id="profile-signin">OPEN ROBLOX SIGN IN ↗</button></div></div>
+        <p class="note">For your safety, sign-in happens in your browser on roblox.com. VibeOfRoblox never asks for or stores your Roblox password.</p>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title"><div class="eyebrow">MAKE IT YOURS</div><h1>Launcher <em>settings</em></h1><p>Personalize your Vibe experience.</p></div>
+        <div class="settings-panel panel"><div class="setting-row"><div><b>Accent color</b><small>Choose the launcher highlight</small></div><div class="swatches"><button class="swatch blue selected" data-accent="#4d8dff"></button><button class="swatch purple" data-accent="#9a72ff"></button><button class="swatch cyan" data-accent="#38d9e8"></button></div></div><div class="setting-row"><div><b>Interface</b><small>Dark mode optimized for gaming</small></div><span class="pill">DARK MODE ON</span></div><div class="setting-row"><div><b>Roblox account</b><small>Use official Roblox authentication</small></div><button class="secondary" id="settings-signin">OPEN SIGN IN ↗</button></div></div>
+      </section>
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
